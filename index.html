@@ -245,7 +245,7 @@ a{color:#8fd6ff}
 }
 .sheet.open{opacity:1;pointer-events:auto}
 .sheet-panel{
-  position:absolute;left:0;right:0;bottom:0;height:94%;background:#0b0f14;color:var(--text);
+  position:absolute;left:0;right:0;bottom:0;height:95%;background:#0b0f14;color:var(--text);
   border-radius:16px 16px 0 0;display:flex;flex-direction:column;overflow:hidden;
   transform:translateY(102%);transition:transform .34s cubic-bezier(.32,.72,0,1);
   direction:rtl;box-shadow:0 -20px 40px rgba(0,0,0,.5);
@@ -267,11 +267,12 @@ a{color:#8fd6ff}
 .hall-wrap{position:relative;flex:1;min-height:0;background:#06090c;overflow:hidden}
 #hallCanvas{display:block;width:100%;height:100%;touch-action:none}
 .legend{
-  position:absolute;top:8px;left:8px;display:flex;flex-wrap:wrap;gap:4px 8px;
-  background:rgba(9,13,17,.62);border:1px solid rgba(255,255,255,.06);
-  padding:5px 8px;border-radius:8px;font-size:9.5px;max-width:58%;backdrop-filter:blur(4px);
-  direction:ltr;
+  position:absolute;bottom:10px;left:10px;right:auto;display:flex;flex-wrap:nowrap;gap:0 7px;
+  background:rgba(9,13,17,.7);border:1px solid rgba(255,255,255,.06);
+  padding:4px 8px;border-radius:8px;font-size:9px;backdrop-filter:blur(4px);
+  direction:ltr;max-width:calc(100% - 20px);overflow:hidden;
 }
+.legend .lg{white-space:nowrap}
 .lg{display:flex;align-items:center;gap:4px;color:#c2ccd5}
 .lg i{width:7px;height:7px;border-radius:2px;display:inline-block}
 .lg i.sold{background:#2b333c}
@@ -288,13 +289,13 @@ a{color:#8fd6ff}
 }
 .sold-flash.show{opacity:1;transform:translate(-50%,0)}
 .pov-btn{
-  position:absolute;bottom:12px;left:50%;transform:translateX(-50%);
+  position:absolute;bottom:44px;left:50%;transform:translateX(-50%);
   background:rgba(11,15,20,.9);border:1px solid var(--line-2);color:#e9eef2;
   padding:10px 16px;border-radius:22px;font-size:12.5px;font-weight:700;cursor:pointer;
   backdrop-filter:blur(4px);
 }
 .pov-tag{
-  position:absolute;bottom:12px;left:10px;right:10px;display:none;align-items:center;
+  position:absolute;bottom:44px;left:10px;right:10px;display:none;align-items:center;
   justify-content:space-between;gap:10px;background:rgba(11,15,20,.92);
   border:1px solid var(--line-2);padding:8px 10px;border-radius:12px;font-size:12px;
 }
@@ -3296,9 +3297,9 @@ T5.report = function () {
 
   var cam = {
     mode: 'overview',
-    target: new THREE.Vector3(0, 1.3, -5.4),
+    target: new THREE.Vector3(0, 1.7, -6.4),
     pos: new THREE.Vector3(0, 16.5, 15.0),
-    theta: 0, phi: 0.70, radius: 25,
+    theta: 0, phi: 0.74, radius: 22,
     tween: null
   };
 
@@ -3348,7 +3349,7 @@ T5.report = function () {
     var stage = new THREE.Group();
     var deck = new THREE.Mesh(
       new THREE.BoxGeometry(17, 1.0, 7.2),
-      new THREE.MeshStandardMaterial({ color: 0x0a0d11, roughness: 0.75, metalness: 0.2 })
+      new THREE.MeshStandardMaterial({ color: 0x0e1319, roughness: 0.6, metalness: 0.25 })
     );
     deck.position.set(0, 0.5, -11.6);
     stage.add(deck);
@@ -3385,12 +3386,12 @@ T5.report = function () {
     poolCanvas.width = poolCanvas.height = 128;
     var pc = poolCanvas.getContext('2d');
     var pg = pc.createRadialGradient(64, 64, 4, 64, 64, 62);
-    pg.addColorStop(0, 'rgba(255,196,128,0.85)');
+    pg.addColorStop(0, 'rgba(255,198,138,0.8)');
     pg.addColorStop(1, 'rgba(255,150,80,0)');
     pc.fillStyle = pg; pc.fillRect(0, 0, 128, 128);
     var poolTex = new THREE.CanvasTexture(poolCanvas);
     var pool = new THREE.Mesh(
-      new THREE.PlaneGeometry(11, 6.4),
+      new THREE.PlaneGeometry(9, 5.4),
       new THREE.MeshBasicMaterial({ map: poolTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })
     );
     pool.rotation.x = -Math.PI / 2;
@@ -3398,7 +3399,7 @@ T5.report = function () {
     stage.add(pool);
 
     /* gear silhouettes so the deck reads as a stage */
-    var gearMat = new THREE.MeshStandardMaterial({ color: 0x05070a, roughness: 0.9 });
+    var gearMat = new THREE.MeshStandardMaterial({ color: 0x0a0e13, roughness: 0.95 });
     [-5.2, -2.4, 2.4, 5.2].forEach(function (x, i) {
       var wedge = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.42, 0.6), gearMat);
       wedge.position.set(x, 1.22, -9.2 - (i % 2) * 0.3);
@@ -3471,7 +3472,7 @@ T5.report = function () {
   }
 
   function buildLights() {
-    scene.add(new THREE.AmbientLight(0x3d4a5c, 1.05));
+    scene.add(new THREE.AmbientLight(0x44536a, 1.15));
     var hemi = new THREE.HemisphereLight(0x6a7f9c, 0x101418, 0.55);
     scene.add(hemi);
 
@@ -3481,12 +3482,12 @@ T5.report = function () {
 
     var colors = [0xffb066, 0xff6f91, 0x7d8cff, 0xffd9a0];
     for (var i = 0; i < 4; i++) {
-      var sp = new THREE.SpotLight(colors[i], 2.2, 46, 0.42, 0.55, 1.2);
+      var sp = new THREE.SpotLight(colors[i], 3.4, 50, 0.46, 0.5, 1.1);
       sp.position.set(-6 + i * 4, 7.2, -11.2);
       sp.target.position.set(-4 + i * 2.6, 1.4, -12.6);
       scene.add(sp); scene.add(sp.target);
     }
-    var stageWash = new THREE.PointLight(0xffc07a, 1.1, 30, 2);
+    var stageWash = new THREE.PointLight(0xffc07a, 1.35, 30, 2);
     stageWash.position.set(0, 2.6, -12.5);
     scene.add(stageWash);
 
